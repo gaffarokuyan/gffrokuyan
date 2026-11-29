@@ -45,6 +45,15 @@
     HA('e03', 'Hi hi hi! Na! Em *dixwin*! "Dixwim" tenê ji bo *ez* e.', 'Hi hi hi! Hayır! "Em dixwin"! "Dixwim" sadece "ez" için.', '[giggles, then gently correcting] Hi hi hi! نا! Em dixwin! Dixwim… تەنێ ژ بۆ Ez ە.'),
     R('e04', 'Baş e… Em dixwin! Hûn dixwin! Ew dixwin! …Lê ez? Tiştek *nemaye*!', 'Tamam… Biz yiyoruz! Siz yiyorsunuz! Onlar yiyor! …Ama ben? Hiçbir şey kalmadı!', '[reciting fast, then sad realization] باشە… Em dixwin! Hûn dixwin! Ew dixwin! … لێ ئەز؟ تشتەک نەمایە!', { s: { pose: 'cheer', expr: 'happy' }, then: [{ f: .7, s: { pose: 'shrug', expr: 'sad' } }] }),
 
+    // ---------- RÊZIMAN (dilbilgisi kartı) ----------
+    B('g01', 'Niha *rêziman*! Binêre: *di* + kok + *paşgir*.', 'Şimdi dilbilgisi! Bak: di + kök + şahıs eki.', '[enthusiastic teacher] نها رێزمان! بنێرە: Di… kok… paşgir.', { gap: .7, s: { pose: 'show', expr: 'happy' } }),
+    B('g02', 'Ez di-xw-*im*, tu di-xw-*î*, ew di-xw-*e*.', 'Ben yiyorum, sen yiyorsun, o yiyor.', '[clearly, rhythmic, teaching] Ez dixwim… tu dixwî… ew dixwe.', { s: { pose: 'point', expr: 'happy' } }),
+    B('g03', 'Em, hûn, ew: hemû di-xw-*in*.', 'Biz, siz, onlar: hepsi "dixwin".', '[clearly, teaching] Em, hûn, ew: هەمی Dixwin.', { s: { pose: 'show', expr: 'happy' } }),
+    R('g04', 'Ooo… wek *pizzayê* ye: bingeh heman e, ser diguhere!', 'Ooo… pizza gibi: hamur aynı, malzeme değişiyor!', '[amazed, discovering, delighted] ئۆۆۆ… وەک پیززایێ یە: بنگەه هەمان ە، سەر دگوهەرە!', { s: { pose: 'think', expr: 'normal' }, then: [{ f: .35, s: { pose: 'cheer', expr: 'happy' } }] }),
+    HA('g05', 'Hi hi hi! Erê Ronî, *rast* e!', 'Hi hi hi! Evet Ronî, doğru!', '[giggles, proud] Hi hi hi! ئەرێ رۆنی، راستە!'),
+    B('g06', 'Neyînî: *di* dibe *na*. Ez *naxwim*.', 'Olumsuz: "di", "na" olur. Ben yemiyorum.', '[clearly, teaching] نەیینی: Di… dibe… Na. Ez naxwim.', { s: { pose: 'point', expr: 'happy' } }),
+    R('g07', 'Ez *naxwim*?! Ev hevok ji bo min *tune* ye!', 'Ben yemiyor muyum?! Bu cümle benim için yok!', '[outraged, comic disbelief] Ez naxwim?! ئەڤ هەڤۆک ژ بۆ من تونە یە!', { s: { pose: 'up', expr: 'angry', shake: 1 } }),
+
     // ---------- VEXWARIN ----------
     B('f01', 'Ronî, xem neke. Çay heye. Tu çayê *vedixwî*?', 'Ronî, üzülme. Çay var. Çay içer misin?', '[kind, comforting] رۆنی، خەم نەکە. چای هەیە. Tu çayê vedixwî?', { write: 1, s: { pose: 'show', expr: 'happy' } }),
     R('f02', 'Erê!!! Ez çayê *vedixwim*! Deh qedeh!', 'Eveeet!!! Çay içiyorum! On bardak!', '[ecstatic, shouting with joy] ئەرێ!!! Ez çayê vedixwim! دەه قەدەح!', { gap: .3, write: 1, s: { pose: 'cheer', expr: 'happy', hop: 30 } }),
@@ -69,7 +78,7 @@
     ['c01', 'TU', [['c01', .05, 'Tu *dixwî*.'], ['c01', .55, 'Tu çi *dixwî*?']]],
     ['d01', 'EW', [['d01', .05, 'Ew *dixwe*.'], ['d03', .5, 'Pisîk pastayê *dixwe*.', G_]]],
     ['e01', 'EM · HÛN · EW', [['e01', .2, 'Em *dixwin*.'], ['e01', .5, 'Hûn *dixwin*.'], ['e01', .78, 'Ew *dixwin*.']]],
-    ['f01', 'VEXWARIN = içmek', [['f01', .55, 'Tu çayê *vedixwî*?'], ['f02', .3, 'Ez çayê *vedixwim*!', Y_]]],
+    ['f01', 'VEXWARIN = içmek', [['f01', .2, 've + *di* + xw + *im*', P_], ['f01', .6, 'Tu çayê *vedixwî*?'], ['f02', .3, 'Ez çayê *vedixwim*!', Y_]]],
   ];
   const BD = LAND ? { x: -105, y: 600, w: 540, h: 440 } : { x: 46, y: 372, w: 988, h: 392 };
   const FS = LAND ? 46 : 58, LH = LAND ? 84 : 76, TOP = LAND ? 140 : 124;
@@ -136,6 +145,9 @@
       out.push({ type: 'cross', at: T('e02', .6) }, { type: 'ding', at: T('e04', .55) }, { type: 'thud', at: T('e04', .8) });
       for (let k = 0; k < 10; k++) out.push({ type: 'pop', at: T('f02', .45) + k * .22 });
       out.push({ type: 'chime', at: T('f04', .6) });
+      out.push({ type: 'whoosh', at: T('g01', 0) - .35 }); for (const f of [.38, .55, .75]) out.push({ type: 'dum', at: T('g01', f) + .1 });
+      for (const f of [.02, .36, .7]) out.push({ type: 'pop', at: T('g02', f) }); for (const f of [.05, .2, .35]) out.push({ type: 'pop', at: T('g03', f) });
+      out.push({ type: 'boing', at: T('g04', .2) }, { type: 'sweep', at: T('g06', .25) }, { type: 'cross', at: T('g07', .1) });
       for (const q of ['qa', 'qb']) for (let k = 0; k < 3; k++) out.push({ type: 'tek', at: T(q, 0) + .3 + k * 1.1 });
       out.push({ type: 'whoosh', at: T('q01', 0) }, { type: 'ding', at: T('q02', 0) }, { type: 'rise', at: T('q02', .05) }, { type: 'whoosh', at: T('q03', 0) - .3 }, { type: 'pop', at: T('q04', .5) });
       return out;
@@ -229,6 +241,34 @@
       // "Çay dil e, çay jiyan e": kalpler
       if (t > T('f04', .4) && t < T('f04', 1) + .6) { const u = H.seg(t, T('f04', .4), T('f04', 1) + .6); for (let k = 0; k < 4; k++) { const x = Rr.x - 60 + k * 50, y = H.FLOOR - 560 - u * 160 - k * 20; s += `<path transform="translate(${x} ${y}) scale(.7)" d="M0 18C-40 -10 -28 -40 0 -22C28 -40 40 -10 0 18Z" fill="#E53935" opacity="${1 - u}" ${S5}/>`; } }
 
+      // ---------- RÊZIMAN kartı ----------
+      { const a = T('g01', 0) - .35, e = T('g07', 1) + .4;
+        if (t >= a && t < e) {
+          const p = H.back(H.seg(t, a, a + .45)) * (1 - H.eio(H.seg(t, e - .35, e))), neg = H.seg(t, T('g06', .25), T('g06', .45));
+          const CX = 540, CY = LAND ? 815 : 760, CW = LAND ? 1280 : 980, CH = LAND ? 600 : 720, F = 'font-family="Baloo,sans-serif" font-weight="800"';
+          s += `<rect x="-600" y="0" width="3200" height="2400" fill="#0b2318" opacity="${.5 * Math.min(1, p)}"/>`;
+          s += `<g transform="translate(${CX} ${CY}) scale(${p})" text-anchor="middle">`;
+          s += `<rect x="${-CW / 2 + 10}" y="${-CH / 2 + 14}" width="${CW}" height="${CH}" rx="34" fill="#000" opacity=".25"/><rect x="${-CW / 2}" y="${-CH / 2}" width="${CW}" height="${CH}" rx="34" fill="#FBF5E6" stroke="#173D2A" stroke-width="10"/><rect x="${-CW / 2 + 16}" y="${-CH / 2 + 16}" width="${CW - 32}" height="${CH - 32}" rx="24" fill="none" stroke="#C9A227" stroke-width="4"/>`;
+          s += `<rect x="-260" y="${-CH / 2 - 38}" width="520" height="76" rx="38" fill="#173D2A"/><text y="${-CH / 2 + 14}" ${F} font-size="40" fill="#FFD23F" letter-spacing="3">RÊZIMAN · DEMA NIHA</text>`;
+          // formül blokları: [di|na] + [xw] + [im]
+          const blk = (x, w, txt, col, at, flip = 0) => { const u = H.back(H.seg(t, at, at + .25)), dx = (1 - H.eio(H.seg(t, at, at + .35))) * (x < 0 ? -120 : x > 0 ? 120 : 0), sy = 1 - 2 * Math.min(flip, 1 - flip) * 0;
+            return `<g transform="translate(${x + dx} ${-CH / 2 + 125}) scale(${u} ${Math.abs(Math.cos(flip * Math.PI)) * u + .001})"><rect x="${-w / 2}" y="-46" width="${w}" height="92" rx="20" fill="${col}" stroke="#173D2A" stroke-width="5"/><text y="20" ${F} font-size="58" fill="#fff">${txt}</text></g>`; };
+          const fl = neg, pre = fl < .5 ? 'di' : 'na', pcol = fl < .5 ? '#1E63B5' : '#C62828';
+          s += blk(-250, 160, pre, pcol, T('g01', .38), fl) + `<text x="-140" y="${-CH / 2 + 145}" ${F} font-size="54" fill="#173D2A" opacity="${H.seg(t, T('g01', .5), T('g01', .6))}">+</text>` + blk(0, 160, 'xw', '#C9A227', T('g01', .55)) + `<text x="140" y="${-CH / 2 + 145}" ${F} font-size="54" fill="#173D2A" opacity="${H.seg(t, T('g01', .7), T('g01', .8))}">+</text>` + blk(250, 180, 'ek', '#D81B60', T('g01', .75));
+          s += `<text y="${-CH / 2 + 215}" font-family="Baloo,sans-serif" font-weight="700" font-size="32" fill="#7a6a3a" opacity="${H.seg(t, T('g01', .85), T('g01', 1))}">${fl < .5 ? 'ön ek  +  kök  +  şahıs eki' : 'olumsuz:  di → na'}</text>`;
+          // çekim tablosu (iki sütun)
+          const row = (x, y, pron, end, at, tr) => { const u = H.back(H.seg(t, at, at + .25)); if (u <= 0) return '';
+            return `<g transform="translate(${x} ${y}) scale(${u})" text-anchor="start"><rect x="-20" y="-50" width="${LAND ? 560 : 430}" height="74" rx="18" fill="#fff" stroke="#E6D8B5" stroke-width="3"/><text x="0" y="2" ${F} font-size="${LAND ? 50 : 44}" fill="#173D2A" xml:space="preserve">${pron} <tspan fill="${pcol}">${pre}</tspan><tspan fill="#B8860B">xw</tspan><tspan fill="#D81B60">${end}</tspan></text><text x="${LAND ? 520 : 395}" y="0" text-anchor="end" font-family="Baloo,sans-serif" font-weight="700" font-size="28" fill="#8A6D1E">${fl < .5 ? tr[0] : tr[1]}</text></g>`; };
+          const L0 = LAND ? -560 : -440, L1 = LAND ? 40 : 30, Y0 = -CH / 2 + 300, DY = 92;
+          s += row(L0, Y0, 'Ez', 'im', T('g02', .02), ['yiyorum', 'yemiyorum']) + row(L0, Y0 + DY, 'Tu', 'î', T('g02', .36), ['yiyorsun', 'yemiyorsun']) + row(L0, Y0 + DY * 2, 'Ew', 'e', T('g02', .7), ['yiyor', 'yemiyor']);
+          s += row(L1, Y0, 'Em', 'in', T('g03', .05), ['yiyoruz', 'yemiyoruz']) + row(L1, Y0 + DY, 'Hûn', 'in', T('g03', .2), ['yiyorsunuz', 'yemiyorsunuz']) + row(L1, Y0 + DY * 2, 'Ew', 'in', T('g03', .35), ['yiyorlar', 'yemiyorlar']);
+          if (t > T('g03', .1)) s += `<text x="${L1 + (LAND ? 270 : 200)}" y="${Y0 - 64}" ${F} font-size="30" fill="#D81B60" opacity="${H.seg(t, T('g03', .5), T('g03', .7))}">çoğulda hep  -in  ✓</text>`;
+          s += `<text x="${L0 + (LAND ? 270 : 200)}" y="${Y0 - 64}" ${F} font-size="30" fill="#1E63B5" opacity="${H.seg(t, T('g02', 0), T('g02', .2))}">tekil</text>`;
+          // Ronî'nin pizzası: hamur aynı, malzeme değişir
+          if (t > T('g04', .2) && t < T('g05', 1)) { const u = H.back(H.seg(t, T('g04', .2), T('g04', .4))), c = ['#E53935', '#43A047', '#FFB300'][Math.floor(t * 2.5) % 3];
+            s += `<g transform="translate(${CW / 2 - 100} ${-CH / 2 + 110}) scale(${u * .85}) rotate(${t * 40})"><circle r="78" fill="#F3C26B" stroke="#173D2A" stroke-width="6"/><circle r="62" fill="#E57373"/>${[0, 1, 2, 3, 4].map(i => `<circle cx="${Math.cos(i * 1.26) * 36}" cy="${Math.sin(i * 1.26) * 36}" r="11" fill="${c}"/>`).join('')}</g>`; }
+          s += `</g>`;
+        } }
       // ---------- DORA TE kartı ----------
       for (const [qi, Q] of QZ.entries()) {
         const a = T(Q.a, 0) - .2, e = T(Q.end, qi === 0 ? 0 : 1) - (qi === 0 ? .35 : 0); if (!(t >= a && t < e)) continue;
