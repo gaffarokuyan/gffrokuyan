@@ -77,6 +77,13 @@
         TL.outro = { ...O, a0, a, b, lb, e };
         TL.dur = Math.ceil((e + .4) * 2) / 2;
     }
+    // Abone kartı (EP.subscribe = { id: ses kimliği }): vedadan sonra gelir
+    const SB = EP.subscribe;
+    if (SB && DUR[SB.id]) {
+      const a = (TL.outro ? TL.outro.e - .3 : TL.dur - .5), la = a + .45, tap = la + DUR[SB.id] * .92, e = Math.max(tap + 1.6, la + DUR[SB.id] + .8);
+      TL.lines.push({ id: SB.id, who: 'R', ku: '', tr: '', start: la, dur: DUR[SB.id] }); TL.marks[SB.id] = { a: la, b: la + DUR[SB.id] };
+      TL.sub = { a, tap, e }; TL.dur = Math.ceil((e + .3) * 2) / 2;
+    }
   }
 
   const H = { W, H: HH, FLOOR, BX, RX, INK, PINK, BLUE, S, clamp, lerp, seg, eio, eout, back, rad, mixA, T, amp, TL };
@@ -428,6 +435,8 @@
       h += `<div class="end" style="transform:translateY(${(1 - f) * 900}px)"><h2>Peyvên îro</h2><h3>Bugünün kelimeleri</h3>${rows}</div>`;
     }
     if (TL.outro && t >= TL.outro.a0 && t < TL.outro.e) h += outroPeek(t);
+    if (TL.sub && t >= TL.sub.a) { const VB = LAND ? [-420, 390, 1920, 1080] : [0, 0, W, HH];
+      h += `<svg style="position:absolute;left:0;top:0" width="${LAND ? 1920 : W}" height="${LAND ? 1080 : HH}" viewBox="${VB.join(' ')}"><rect x="${VB[0]}" y="${VB[1]}" width="${VB[2]}" height="${VB[3]}" fill="#000" opacity="${.72 * seg(t, TL.sub.a, TL.sub.a + .4)}"/>${H.subCard(t, TL.sub.a, TL.sub.tap, { x: 540, y: LAND ? 900 : 860, sc: LAND ? .95 : 1 })}</svg>`; }
     return h;
   }
 
@@ -435,6 +444,7 @@
   TL.sfx = [{ type: 'title', at: .15 }];
   for (const c of TL.cards) TL.sfx.push({ type: 'chime', at: c.a + .05 });
   for (const b of TL.bubbles) TL.sfx.push({ type: 'pop', at: b.a });
+  if (TL.sub) TL.sfx.push({ type: 'whoosh', at: TL.sub.a }, { type: 'pop', at: TL.sub.tap }, { type: 'ding', at: TL.sub.tap + .08 }, { type: 'chime', at: TL.sub.tap + .3 });
   if (TL.outro) TL.sfx.push({ type: 'boing', at: TL.outro.a0 + .35 }, { type: 'pop', at: TL.outro.a - .1 }, { type: 'whoosh', at: TL.outro.lb + .55 });
   if (!TL.voc && !EP.noVocab) EP.vocab.forEach((_, i) => TL.sfx.push({ type: 'row', at: TL.endAt + .5 + i * .4, i }));
   if (EP.sfx) TL.sfx.push(...EP.sfx(H));
